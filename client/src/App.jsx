@@ -453,9 +453,13 @@ export default function App() {
         ref={addDialogRef}
         className="task-dialog"
         aria-labelledby="new-task-heading"
-        onCancel={(event) => {
-          event.preventDefault();
-          closeAddTask();
+        onCancel={closeAddTask}
+        onClose={closeAddTask}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeAddTask();
+          }
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) closeAddTask();
